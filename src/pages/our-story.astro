@@ -1,15 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 const heroSrc = "/images/IMG_0257.jpeg";
-const cards = [
-  ["/images/IMG_0256.jpeg", "Image Masters Showcase 1"],
-  ["/images/IMG_0258.jpeg", "Image Masters Showcase 2"],
-  ["/images/IMG_0254.jpeg", "Image Masters Showcase 3"]
-];
 ---
 <BaseLayout title="Our Story | Image Masters">
   <section class="im-hero" style="background:linear-gradient(180deg,#cfe4f2 0%,#6fa8cf 100%);">
-    <img class="im-hero-img" src={heroSrc} alt="Image Masters Team" />
+    <img class="im-hero-img" src={heroSrc} alt="Image Masters Team" style="width:100%;height:420px;object-fit:cover;object-position:center 12%;display:block;" />
     <svg class="im-hero-waves" viewBox="0 0 1440 165" preserveAspectRatio="none">
       <path fill="#0c3b5e" d="M0,70 C340,152 640,2 1020,16 C1240,24 1360,42 1440,50 L1440,165 L0,165 Z"></path>
       <path fill="#dbeaf3" d="M0,102 C310,68 660,158 1120,130 C1290,120 1380,112 1440,108 L1440,165 L0,165 Z"></path>
@@ -25,55 +20,21 @@ const cards = [
           We are a good fit for organizations that want more than a place to order merch. Your dedicated Brand Consultant learns your business and goals, brings creative, cost-effective options, provides samples and visual mockups, and manages every detail through delivery. We serve busy professionals in businesses, schools, and universities who value helpful advice, responsive support, and merch that does its job well.
         </p>
       </div>
-
       <div>
         <h2 class="im-pill-heading">A CULTURE OF CARE</h2>
         <p style="margin:0; font-size:1.08rem; line-height:1.72; color:#243442;">
           Remarkable client experiences begin with people who care about one another. Our six Core Values (Honest, Dependable, Approachable, Positive, Flexible, and Supportive) guide how we hire, work, solve problems, and support healthy work/life balance. Our team lives those values every day, earning Image Masters industry recognition as a Best Place to Work for six consecutive years.
         </p>
       </div>
-
       <div>
         <h2 class="im-pill-heading">OUR COMMITMENTS</h2>
         <p style="margin:0; font-size:1.08rem; line-height:1.72; color:#243442;">
           We believe doing good work means doing it responsibly. Alongside our commitment to being a great place to work, we prioritize sustainability, responsible sourcing, and product safety. Our memberships, affiliations, and training help us make informed choices for our clients, employees, and community.
         </p>
       </div>
-
       <div style="padding-top:0.5rem;">
         <h3 style="text-align:center; font-size:1.75rem; font-weight:400; color:#243442; margin:0 0 1.75rem;">Professional Affiliations</h3>
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2.25rem; margin-bottom:2rem;">
-          <div style="text-align:center;">
-            <div style="font-weight:900; font-size:2rem; color:#1d2b53; letter-spacing:-0.03em; line-height:1;">PPAI</div>
-            <div style="font-size:0.62rem; font-weight:700; color:#1d2b53;">The Mark of a Professional®</div>
-          </div>
-          <div style="font-weight:900; font-size:2.3rem; color:#c82333; letter-spacing:-0.04em; font-style:italic;">asi</div>
-          <div style="text-align:center; border:2px solid #2b4c7e; border-radius:999px; padding:0.35rem 1.1rem;">
-            <div style="font-weight:900; font-size:1.05rem; color:#2b4c7e;">PMANC</div>
-            <div style="font-size:0.58rem; color:#2b4c7e; font-weight:700;">Northern California</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:0.45rem;">
-            <div style="font-weight:800; font-size:1.3rem; color:#1f2937; line-height:1.05; text-align:right;">Higg<br/>Index</div>
-            <span style="font-size:1.65rem;">🍃</span>
-          </div>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2rem;">
-          <div style="font-size:1.45rem; font-weight:600; color:#374151; letter-spacing:0.02em;">ecovadis</div>
-          <div style="display:flex; align-items:center; gap:0.4rem; font-weight:800; color:#1e3a5f; line-height:1.05;">
-            <span style="color:#4294c2; font-size:1.4rem;">≋</span>
-            <span>Fair<br/>Labor</span>
-          </div>
-          <div style="width:68px; height:68px; border-radius:50%; border:3px solid #2b6cb0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#ebf8ff;">
-            <span style="font-size:0.52rem; font-weight:800; color:#2b6cb0;">Product Safety</span>
-            <span style="font-size:0.85rem; font-weight:900; color:#1a365d; line-height:1;">We<br/>Are</span>
-          </div>
-          <div style="font-weight:900; font-size:1.95rem; color:#1f2937; letter-spacing:0.04em;">E<span style="color:#f5986e;">O</span>S</div>
-          <div style="background:#1e3a5f; color:#ffffff; padding:0.45rem 0.7rem; border-radius:6px; text-align:center; border:2px solid #4294c2;">
-            <div style="font-size:0.58rem; font-weight:800; line-height:1.15;">Greatest<br/>Companies<br/>To Work For</div>
-            <div style="font-size:0.7rem; font-weight:900; color:#90cdf4; margin-top:2px;">2026 PPAI</div>
-          </div>
-        </div>
+        <img src="/images/IMG_0258.jpeg" alt="Professional Affiliations" style="width:100%;max-width:860px;margin:0 auto;display:block;border-radius:12px;" />
       </div>
     </div>
   </section>
@@ -84,11 +45,9 @@ const cards = [
 
   <section style="background:#ffffff; padding:3rem 1.5rem 2rem;">
     <div class="im-gallery-grid">
-      {cards.map(([src, alt]) => (
-        <div class="im-gallery-card">
-          <img src={src} alt={alt} />
-        </div>
-      ))}
+      <div class="im-gallery-card" role="img" aria-label="Team in Branded Jerseys" style="background-image:url('/images/IMG_0256.jpeg');background-size:300% 100%;background-position:0% 50%;background-repeat:no-repeat;"></div>
+      <div class="im-gallery-card" role="img" aria-label="Indoor Branded Booth" style="background-image:url('/images/IMG_0256.jpeg');background-size:300% 100%;background-position:50% 50%;background-repeat:no-repeat;"></div>
+      <div class="im-gallery-card" role="img" aria-label="Outdoor Event Tent" style="background-image:url('/images/IMG_0256.jpeg');background-size:300% 100%;background-position:100% 50%;background-repeat:no-repeat;"></div>
     </div>
   </section>
 </BaseLayout>
