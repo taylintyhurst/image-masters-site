@@ -1,0 +1,24 @@
+---
+const currentPath = Astro.url.pathname;
+---
+<header style="background:#ffffff; border-bottom:2px solid #e5e7eb; position:sticky; top:0; z-index:50; font-family:'Helvetica Neue',Arial,sans-serif;">
+  <div style="max-width:1180px; margin:0 auto; padding:0.9rem 1.5rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+    <a href="/" style="text-decoration:none; display:flex; flex-direction:column;">
+      <span style="font-weight:900; font-size:1.35rem; color:#111827; letter-spacing:-0.02em;">Image Masters</span>
+      <span style="font-size:0.72rem; font-weight:600; color:#6b7280; letter-spacing:0.03em;">Engaging Marketing. Lasting Impressions.</span>
+    </a>
+
+    <nav style="display:flex; gap:1.5rem; flex-wrap:wrap; font-weight:800; font-size:0.85rem; letter-spacing:0.04em;">
+      <a href="/" style={`text-decoration:none; padding-bottom:4px; border-bottom:${currentPath === "/" ? "2px solid #b91c1c" : "2px solid transparent"}; color:${currentPath === "/" ? "#b91c1c" : "#1f2937"};`}>WELCOME</a>
+      <a href="/our-story" style={`text-decoration:none; padding-bottom:4px; border-bottom:${currentPath === "/our-story" ? "2px solid #b91c1c" : "2px solid transparent"}; color:${currentPath === "/our-story" ? "#b91c1c" : "#1f2937"};`}>OUR STORY</a>
+      <a href="/how-we-help" style={`text-decoration:none; padding-bottom:4px; border-bottom:${currentPath === "/how-we-help" ? "2px solid #b91c1c" : "2px solid transparent"}; color:${currentPath === "/how-we-help" ? "#b91c1c" : "#1f2937"};`}>HOW WE HELP</a>
+      <a href="/lets-make-merch" style={`text-decoration:none; padding-bottom:4px; border-bottom:${currentPath === "/lets-make-merch" ? "2px solid #b91c1c" : "2px solid transparent"}; color:${currentPath === "/lets-make-merch" ? "#b91c1c" : "#1f2937"};`}>LET'S MAKE MERCH</a>
+    </nav>
+
+    <div style="display:flex; gap:0.75rem; align-items:center; font-size:0.82rem; font-weight:700;">
+      <a href="/#stories" style="color:#374151; text-decoration:none; padding:0.45rem 0.7rem;">Stories</a>
+      <a href="/lets-make-merch" style="background:#b91c1c; color:#ffffff; padding:0.5rem 0.95rem; border-radius:6px; text-decoration:none;">Explore Merch</a>
+      <a href="mailto:sales@imagemasters.com?subject=Pay%20Invoice" style="border:1.5px solid #1f2937; color:#1f2937; padding:0.45rem 0.9rem; border-radius:6px; text-decoration:none;">Pay Invoice</a>
+    </div>
+  </div>
+</header>

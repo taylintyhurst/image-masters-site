@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Let's Make Merch | Image Masters">
+  <span style="display:inline-block; background:#fef2f2; color:#b91c1c; font-weight:800; font-size:0.78rem; padding:0.35rem 0.75rem; border-radius:999px; letter-spacing:0.06em;">LET'S MAKE MERCH</span>
+  <h1 style="font-size:2.35rem; margin:0.65rem 0 0.5rem; color:#111827;">Let's Make Merch</h1>
+  <p style="color:#374151; font-size:1.05rem; margin:0 0 2rem;">We read every message. A real human will reply within one business day. Can't wait? Call <strong>1-800-667-8594</strong>. Humans there, too.</p>
+
+  <form onsubmit="event.preventDefault(); document.getElementById('confirm-msg').style.display='block';" style="background:#ffffff; padding:2.25rem; border-radius:16px; border:1px solid #e5e7eb; display:grid; gap:1.15rem; max-width:760px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem;">
+      <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">First Name* <input required style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem;" /></label>
+      <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">Last Name <input style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem;" /></label>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem;">
+      <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">Company Name* <input required style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem;" /></label>
+      <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">Mobile/Work Phone* <input required type="tel" style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem;" /></label>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem;">
+      <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">Email* <input required type="email" style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem;" /></label>
+      <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">Delivery Zip Code <input style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem;" /></label>
+    </div>
+
+    <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">I'm looking for*
+      <select required style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem; background:#fff;">
+        <option value="">Please Select</option>
+        <option>Recruiting merch</option>
+        <option>Onboarding merch</option>
+        <option>Staff uniforms/merch</option>
+        <option>Client retention gift</option>
+        <option>Safety/wellness/other initiative</option>
+        <option>Prospecting/new business development</option>
+        <option>Holiday gift</option>
+        <option>Event merch</option>
+        <option>Product/rebrand launch</option>
+        <option>Awards/recognition</option>
+        <option>Other</option>
+      </select>
+    </label>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem;">
+      <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">Timeline*
+        <select required style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem; background:#fff;">
+          <option value="">Please Select</option>
+          <option>Yikes! (2 weeks or less)</option>
+          <option>Let's have more options (2-4 weeks)</option>
+          <option>Save me some money (4+ weeks)</option>
+        </select>
+      </label>
+      <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">Project Budget*
+        <select required style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem; background:#fff;">
+          <option value="">Please Select</option>
+          <option>$1000-$2000</option>
+          <option>$2000-$5000</option>
+          <option>$5000-$10000</option>
+          <option>$10000+</option>
+          <option>Not sure, but let's talk</option>
+        </select>
+      </label>
+    </div>
+
+    <label style="display:grid; gap:0.4rem; font-weight:700; font-size:0.9rem;">What Else Should We Know?
+      <textarea rows="4" style="padding:0.65rem; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem;"></textarea>
+    </label>
+
+    <button type="submit" style="background:#b91c1c; color:#ffffff; border:none; padding:0.9rem 1.75rem; border-radius:8px; font-weight:800; font-size:1rem; cursor:pointer; justify-self:start;">Submit</button>
+    <p id="confirm-msg" style="display:none; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; padding:0.85rem 1rem; border-radius:8px; font-weight:700; margin:0;">Thank you! A real human Brand Consultant will reply within one business day.</p>
+  </form>
+</BaseLayout>

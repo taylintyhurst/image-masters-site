@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const values = ["Honest", "Dependable", "Approachable", "Positive", "Flexible", "Supportive"];
+const badges = ["PPAI — The Mark of a Professional", "Higg Index", "EcoVadis Sustainability", "Fair Labor Association", "We Are Safety Certified", "Greatest Companies to Work For 2026"];
+---
+<BaseLayout title="Our Story | Image Masters">
+  <span style="display:inline-block; background:#fef2f2; color:#b91c1c; font-weight:800; font-size:0.78rem; padding:0.35rem 0.75rem; border-radius:999px; letter-spacing:0.06em;">OUR STORY</span>
+  <h1 style="font-size:2.3rem; margin:0.65rem 0 2rem; color:#111827;">More Than a Place to Order Merch</h1>
+
+  <div style="display:grid; gap:1.75rem;">
+    <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:14px; padding:2rem;">
+      <h2 style="margin:0 0 0.65rem; color:#b91c1c; font-size:1.35rem;">THE RIGHT FIT</h2>
+      <p style="margin:0; color:#374151; line-height:1.7; font-size:1.02rem;">We are a good fit for organizations that want more than a place to order merch. Your dedicated Brand Consultant learns your business and goals, brings creative, cost-effective options, provides samples and visual mockups, and manages every detail through delivery. We serve busy professionals in businesses, schools, and universities who value helpful advice, responsive support, and merch that does its job well.</p>
+    </div>
+
+    <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:14px; padding:2rem;">
+      <h2 style="margin:0 0 0.65rem; color:#b91c1c; font-size:1.35rem;">A CULTURE OF CARE</h2>
+      <p style="margin:0 0 1.25rem; color:#374151; line-height:1.7; font-size:1.02rem;">Remarkable client experiences begin with people who care about one another. Our six Core Values guide how we hire, work, solve problems, and support healthy work/life balance. Our team lives those values every day, earning Image Masters industry recognition as a <strong>Best Place to Work for six consecutive years</strong>.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+        {values.map((v) => (
+          <span style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-weight:800; padding:0.45rem 0.9rem; border-radius:8px; font-size:0.9rem;">{v}</span>
+        ))}
+      </div>
+    </div>
+
+    <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:14px; padding:2rem;">
+      <h2 style="margin:0 0 0.65rem; color:#b91c1c; font-size:1.35rem;">OUR COMMITMENTS</h2>
+      <p style="margin:0 0 1.25rem; color:#374151; line-height:1.7; font-size:1.02rem;">We believe doing good work means doing it responsibly. Alongside our commitment to being a great place to work, we prioritize sustainability, responsible sourcing, and product safety. Our memberships, affiliations, and training help us make informed choices for our clients, employees, and community.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0.85rem;">
+        {badges.map((b) => (
+          <div style="background:#f9fafb; border:1px solid #e5e7eb; padding:0.85rem 1rem; border-radius:8px; font-weight:700; font-size:0.88rem; color:#1f2937;">✓ {b}</div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.25rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+    <a href="/" style="border:1.5px solid #111827; color:#111827; padding:0.8rem 1.35rem; border-radius:8px; font-weight:700; text-decoration:none;">← Back to Welcome</a>
+    <a href="/how-we-help" style="background:#b91c1c; color:#ffffff; padding:0.8rem 1.45rem; border-radius:8px; font-weight:800; text-decoration:none;">Next: How We Help →</a>
+  </div>
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const pillars = [
+  ["Partners for the Long Haul", "We believe the best work starts with a relationship, not a transaction. The better we know your organization, people, and brand, the better we can provide thoughtful ideas, responsive support, and guidance that grows stronger over time."],
+  ["Your Brand's Helping Hand", "Your Brand Consultant makes branded merch easier by researching options, bringing ideas, providing samples and mockups, and staying ahead of your upcoming projects. That means you spend less time managing details and more time focused on your work."],
+  ["The Team That Delivers", "Your Brand Consultant is backed by a skilled team that gets every project detail right, from first idea to final delivery. Together, we bring your brand to life and manage the work behind the scenes to deliver on the promises that we make to you."]
+];
+const specialists = [
+  ["VISUAL CREATORS", "Your merch should feel right for your brand. Our graphic design and embroidery digitizing specialists adapt your artwork thoughtfully across products while staying true to your brand guidelines, whether the right look is bold, subtle, or somewhere in between."],
+  ["MERCH MAKERS", "Great branded apparel is more than equipment. It is the care and craftsmanship of the people using it. Our in-house screenprint and embroidery professionals take pride in making your brand look its best."],
+  ["LOGISTICS MAGICIANS", "Once your order is underway, our order management and fulfillment specialists coordinate production, provide updates and tracking, and make sure your merch arrives where it needs to be, when it needs to be there."],
+  ["STOREFRONT BUILDERS", "When an online company store is the right solution, our Storefront Builders make the process simple for you and your buyers. Working with your Brand Consultant, they create a branded, easy-to-use store that meets your needs and keeps the program practical and cost-conscious."]
+];
+---
+<BaseLayout title="How We Help | Image Masters">
+  <span style="display:inline-block; background:#fef2f2; color:#b91c1c; font-weight:800; font-size:0.78rem; padding:0.35rem 0.75rem; border-radius:999px; letter-spacing:0.06em;">HOW WE HELP</span>
+  <h1 style="font-size:2.3rem; margin:0.65rem 0 2rem; color:#111827;">Thoughtful Ideas, Responsive Support, Skilled Execution</h1>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; margin-bottom:3rem;">
+    {pillars.map(([title, desc]) => (
+      <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:14px; padding:1.75rem;">
+        <h2 style="margin:0 0 0.65rem; font-size:1.25rem; color:#111827;">{title}</h2>
+        <p style="margin:0; color:#4b5563; line-height:1.65; font-size:0.96rem;">{desc}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2 style="font-size:1.75rem; margin:0 0 1.25rem;">Our Team at Work</h2>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem;">
+    {specialists.map(([role, desc]) => (
+      <div style="background:#111827; color:#f9fafb; border-radius:14px; padding:1.75rem;">
+        <div style="color:#f87171; font-weight:900; font-size:0.85rem; letter-spacing:0.06em; margin-bottom:0.5rem;">{role}</div>
+        <p style="margin:0; color:#d1d5db; line-height:1.65; font-size:0.95rem;">{desc}</p>
+      </div>
+    ))}
+  </div>
+
+  <div style="margin-top:2.5rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+    <a href="/our-story" style="border:1.5px solid #111827; color:#111827; padding:0.8rem 1.35rem; border-radius:8px; font-weight:700; text-decoration:none;">← Back to Our Story</a>
+    <a href="/lets-make-merch" style="background:#b91c1c; color:#ffffff; padding:0.8rem 1.45rem; border-radius:8px; font-weight:800; text-decoration:none;">Next: Let's Make Merch →</a>
+  </div>
+</BaseLayout>
