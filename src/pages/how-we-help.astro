@@ -10,7 +10,7 @@ const departments = [
 ---
 <BaseLayout title="How We Help | Image Masters">
   <section class="im-hero">
-    <img class="im-hero-img" src={heroSrc} alt="Image Masters consultation and merchandise" width="1440" height="420" fetchpriority="high" decoding="sync" style="width:100%; height:420px; object-fit:cover; object-position:center 20%; display:block;" />
+    <img class="im-hero-img" src={heroSrc} alt="Image Masters consultation and merchandise" width="1440" height="460" fetchpriority="high" decoding="sync" style="object-position:center 22%;" />
     
     <svg class="im-hero-waves" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#0c3b5e" d="M0,70 C340,152 640,2 1020,16 C1240,24 1360,42 1440,50 L1440,165 L0,165 Z"></path>
@@ -19,17 +19,17 @@ const departments = [
     <h1 class="im-hero-title">HOW WE HELP</h1>
   </section>
 
-  <section class="im-geo-bg" style="padding:2.75rem 1.5rem 3.5rem;">
-    <div style="max-width:920px; margin:0 auto; display:grid; gap:2.75rem;">
+  <section class="im-geo-bg im-section-pad">
+    <div class="im-container-md im-body-copy" style="display:grid; gap:clamp(2rem, 4vw, 2.75rem);">
       <div>
         <h2 class="im-pill-heading">Partners for the Long Haul</h2>
-        <p style="margin:0; font-size:1.08rem; line-height:1.72; color:#243442;">
+        <p style="margin:0;">
           We believe the best work starts with a relationship, not a transaction. The better we know your organization, people, and brand, the better we can provide thoughtful ideas, responsive support, and guidance that grows stronger over time.
         </p>
       </div>
       <div>
         <h2 class="im-pill-heading">Your Brand's Helping Hand</h2>
-        <p style="margin:0; font-size:1.08rem; line-height:1.72; color:#243442;">
+        <p style="margin:0;">
           Your Brand Consultant makes branded merch easier by researching options, bringing ideas, providing samples and mockups, and staying ahead of your upcoming projects. That means you spend less time managing details and more time focused on your work.
         </p>
       </div>
@@ -40,18 +40,18 @@ const departments = [
     <h2>The Team That Delivers</h2>
   </section>
 
-  <section class="im-geo-bg" style="padding:3rem 1.5rem 4rem;">
-    <div style="max-width:900px; margin:0 auto;">
-      <p style="margin:0 0 2.75rem; font-size:1.1rem; line-height:1.7; color:#243442;">
+  <section class="im-geo-bg im-section-pad">
+    <div class="im-container-md im-body-copy">
+      <p style="margin:0 0 2.5rem;">
         Your Brand Consultant is backed by a skilled team that gets every project detail right, from first idea to final delivery. Together, we bring your brand to life and manage the work behind the scenes to deliver on the promises that we make to you.
       </p>
-      <div style="display:grid; gap:2.35rem;">
+      <div style="display:grid; gap:2rem;">
         {departments.map(([title, desc]) => (
-          <div style="display:flex; align-items:flex-start; gap:1rem;">
-            <span aria-hidden="true" style="color:var(--navy); font-weight:900; font-size:1.55rem; line-height:1.15; flex-shrink:0;">❯</span>
+          <div style="display:flex; align-items:flex-start; gap:0.9rem;">
+            <span aria-hidden="true" style="color:var(--navy); font-weight:900; font-size:1.45rem; line-height:1.2; flex-shrink:0;">❯</span>
             <div>
-              <h3 style="margin:0 0 0.45rem; font-size:1.35rem; font-weight:800; color:var(--steel); letter-spacing:0.02em;">{title}</h3>
-              <p style="margin:0; font-size:1.05rem; line-height:1.68; color:#243442;">{desc}</p>
+              <h3 style="margin:0 0 0.45rem; font-size:clamp(1.15rem, 1.8vw, 1.35rem); font-weight:800; color:var(--steel); letter-spacing:0.02em;">{title}</h3>
+              <p style="margin:0;">{desc}</p>
             </div>
           </div>
         ))}
@@ -63,17 +63,17 @@ const departments = [
     <h2>Our Team at Work</h2>
   </section>
 
-  <section style="background:#ffffff; padding:3rem 1.5rem 2rem;">
-    <div class="im-gallery-grid" style="max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem;">
-      <div class="im-gallery-card" style="aspect-ratio:4/3; border-radius:16px; overflow:hidden; box-shadow:0 6px 18px rgba(12,59,94,0.08);">
-        <img src="/images/IMG_0256.jpeg" alt="Our Team at Work — team and event showcase" width="480" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; object-position:12% 35%; display:block;" />
-      </div>
-      <div class="im-gallery-card" style="aspect-ratio:4/3; border-radius:16px; overflow:hidden; box-shadow:0 6px 18px rgba(12,59,94,0.08);">
-        <img src="/images/IMG_0256.jpeg" alt="Our Team at Work — branded booth display" width="480" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; object-position:52% 35%; display:block;" />
-      </div>
-      <div class="im-gallery-card" style="aspect-ratio:4/3; border-radius:16px; overflow:hidden; box-shadow:0 6px 18px rgba(12,59,94,0.08);">
-        <img src="/images/IMG_0256.jpeg" alt="Our Team at Work — outdoor event activation" width="480" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; object-position:88% 40%; display:block;" />
-      </div>
+  <section class="im-section-pad" style="background:#ffffff;">
+    <div class="im-gallery-grid">
+      <figure class="im-gallery-card" style="margin:0;">
+        <img src="/images/IMG_0256.jpeg" alt="Our Team at Work — team and event showcase" width="480" height="360" loading="lazy" decoding="async" style="object-position:15% 30%;" />
+      </figure>
+      <figure class="im-gallery-card" style="margin:0;">
+        <img src="/images/IMG_0256.jpeg" alt="Our Team at Work — branded booth display" width="480" height="360" loading="lazy" decoding="async" style="object-position:50% 30%;" />
+      </figure>
+      <figure class="im-gallery-card" style="margin:0;">
+        <img src="/images/IMG_0256.jpeg" alt="Our Team at Work — outdoor event activation" width="480" height="360" loading="lazy" decoding="async" style="object-position:85% 35%;" />
+      </figure>
     </div>
   </section>
 </BaseLayout>
