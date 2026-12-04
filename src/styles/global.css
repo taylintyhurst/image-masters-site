@@ -296,3 +296,15 @@ button:focus-visible {
   font-size: clamp(1.1rem, 2.35vw, 2.15rem) !important;
   line-height: 1.05 !important;
 }
+
+/* === Merch Stacked Title Band Fix === */
+.im-hero-waves-stacked {
+  height: clamp(104px, 13.5vw, 172px) !important;
+}
+
+.im-hero-title-stacked {
+  right: clamp(1rem, 4vw, 3.5rem) !important;
+  bottom: clamp(1.55rem, 3.2vw, 2.75rem) !important;
+  font-size: clamp(1.15rem, 2.35vw, 2.15rem) !important;
+  line-height: 1.06 !important;
+}
