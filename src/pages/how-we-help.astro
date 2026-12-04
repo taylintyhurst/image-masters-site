@@ -10,7 +10,7 @@ const departments = [
 ---
 <BaseLayout title="How We Help | Image Masters">
   <section class="im-hero">
-    <img class="im-hero-img" src={heroSrc} alt="Image Masters consultation and merchandise" width="1440" height="460" fetchpriority="high" decoding="sync" style="object-position:center 22%;" />
+    <img class="im-hero-img" src={heroSrc} alt="Image Masters consultation and merchandise" width="1440" height="460" fetchpriority="high" decoding="sync" style="object-position:center 25%;" />
     
     <svg class="im-hero-waves" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#0c3b5e" d="M0,70 C340,152 640,2 1020,16 C1240,24 1360,42 1440,50 L1440,165 L0,165 Z"></path>
@@ -20,7 +20,7 @@ const departments = [
   </section>
 
   <section class="im-geo-bg im-section-pad">
-    <div class="im-container-md im-body-copy" style="display:grid; gap:clamp(2rem, 4vw, 2.75rem);">
+    <div class="im-container-md im-body-copy" style="display:grid; gap:clamp(2rem, 3.8vw, 2.6rem);">
       <div>
         <h2 class="im-pill-heading">Partners for the Long Haul</h2>
         <p style="margin:0;">
@@ -42,15 +42,15 @@ const departments = [
 
   <section class="im-geo-bg im-section-pad">
     <div class="im-container-md im-body-copy">
-      <p style="margin:0 0 2.5rem;">
+      <p style="margin:0 0 2.25rem;">
         Your Brand Consultant is backed by a skilled team that gets every project detail right, from first idea to final delivery. Together, we bring your brand to life and manage the work behind the scenes to deliver on the promises that we make to you.
       </p>
-      <div style="display:grid; gap:2rem;">
+      <div style="display:grid; gap:1.9rem;">
         {departments.map(([title, desc]) => (
           <div style="display:flex; align-items:flex-start; gap:0.9rem;">
             <span aria-hidden="true" style="color:var(--navy); font-weight:900; font-size:1.45rem; line-height:1.2; flex-shrink:0;">❯</span>
             <div>
-              <h3 style="margin:0 0 0.45rem; font-size:clamp(1.15rem, 1.8vw, 1.35rem); font-weight:800; color:var(--steel); letter-spacing:0.02em;">{title}</h3>
+              <h3 style="margin:0 0 0.4rem; font-size:clamp(1.12rem, 1.7vw, 1.32rem); font-weight:800; color:var(--steel); letter-spacing:0.02em;">{title}</h3>
               <p style="margin:0;">{desc}</p>
             </div>
           </div>
@@ -64,16 +64,8 @@ const departments = [
   </section>
 
   <section class="im-section-pad" style="background:#ffffff;">
-    <div class="im-gallery-grid">
-      <figure class="im-gallery-card" style="margin:0;">
-        <img src="/images/IMG_0256.jpeg" alt="Our Team at Work — team and event showcase" width="480" height="360" loading="lazy" decoding="async" style="object-position:15% 30%;" />
-      </figure>
-      <figure class="im-gallery-card" style="margin:0;">
-        <img src="/images/IMG_0256.jpeg" alt="Our Team at Work — branded booth display" width="480" height="360" loading="lazy" decoding="async" style="object-position:50% 30%;" />
-      </figure>
-      <figure class="im-gallery-card" style="margin:0;">
-        <img src="/images/IMG_0256.jpeg" alt="Our Team at Work — outdoor event activation" width="480" height="360" loading="lazy" decoding="async" style="object-position:85% 35%;" />
-      </figure>
+    <div class="im-showcase-wrap">
+      <img class="im-showcase-img" src="/images/IMG_0256.jpeg" alt="Our Team at Work — Image Masters team and event displays" width="1080" height="360" loading="lazy" decoding="async" />
     </div>
   </section>
 </BaseLayout>

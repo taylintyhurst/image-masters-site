@@ -4,7 +4,7 @@ const heroSrc = "/images/IMG_0257.jpeg";
 ---
 <BaseLayout title="Our Story | Image Masters">
   <section class="im-hero" style="background:linear-gradient(180deg,#cfe4f2 0%,#6fa8cf 100%);">
-    <img class="im-hero-img" src={heroSrc} alt="Image Masters team group photo" width="1440" height="460" fetchpriority="high" decoding="sync" style="object-position:center 15%;" />
+    <img class="im-hero-img" src={heroSrc} alt="Image Masters team group photo" width="1440" height="460" fetchpriority="high" decoding="sync" style="object-position:center 6%;" />
     
     <svg class="im-hero-waves" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#0c3b5e" d="M0,70 C340,152 640,2 1020,16 C1240,24 1360,42 1440,50 L1440,165 L0,165 Z"></path>
@@ -14,7 +14,7 @@ const heroSrc = "/images/IMG_0257.jpeg";
   </section>
 
   <section class="im-geo-bg im-section-pad">
-    <div class="im-container-md im-body-copy" style="display:grid; gap:clamp(2rem, 4vw, 2.75rem);">
+    <div class="im-container-md im-body-copy" style="display:grid; gap:clamp(2rem, 3.8vw, 2.6rem);">
       <div>
         <h2 class="im-pill-heading">THE RIGHT FIT</h2>
         <p style="margin:0;">
@@ -34,7 +34,7 @@ const heroSrc = "/images/IMG_0257.jpeg";
         </p>
       </div>
       <div style="padding-top:0.5rem;">
-        <h3 style="text-align:center; font-size:clamp(1.4rem, 2.5vw, 1.75rem); font-weight:500; color:#243442; margin:0 0 1.5rem;">Professional Affiliations</h3>
+        <h3 style="text-align:center; font-size:clamp(1.35rem, 2.3vw, 1.7rem); font-weight:500; color:#243442; margin:0 0 1.4rem;">Professional Affiliations</h3>
         <img src="/images/IMG_0258.jpeg" alt="Image Masters professional affiliations" width="860" height="220" loading="lazy" decoding="async" style="width:100%; max-width:860px; height:auto; margin:0 auto; display:block; border-radius:12px;" />
       </div>
     </div>
@@ -45,16 +45,8 @@ const heroSrc = "/images/IMG_0257.jpeg";
   </section>
 
   <section class="im-section-pad" style="background:#ffffff;">
-    <div class="im-gallery-grid">
-      <figure class="im-gallery-card" style="margin:0;">
-        <img src="/images/IMG_0256.jpeg" alt="Our Team at Play — team and event showcase" width="480" height="360" loading="lazy" decoding="async" style="object-position:15% 30%;" />
-      </figure>
-      <figure class="im-gallery-card" style="margin:0;">
-        <img src="/images/IMG_0256.jpeg" alt="Our Team at Play — branded booth display" width="480" height="360" loading="lazy" decoding="async" style="object-position:50% 30%;" />
-      </figure>
-      <figure class="im-gallery-card" style="margin:0;">
-        <img src="/images/IMG_0256.jpeg" alt="Our Team at Play — outdoor event activation" width="480" height="360" loading="lazy" decoding="async" style="object-position:85% 35%;" />
-      </figure>
+    <div class="im-showcase-wrap">
+      <img class="im-showcase-img" src="/images/IMG_0256.jpeg" alt="Our Team at Play — Image Masters team and event activations" width="1080" height="360" loading="lazy" decoding="async" />
     </div>
   </section>
 </BaseLayout>
