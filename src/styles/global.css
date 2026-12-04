@@ -1,33 +1,37 @@
 
 
-/* === Image Masters Final Unified Layout, Typography & Responsive Fit === */
+/* === Final Edge-to-Edge Responsive Fit, Typography & Performance === */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-html {
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip !important;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
-  overflow-x: hidden;
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-size: clamp(0.98rem, 1.1vw, 1.06rem);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: clamp(0.96rem, 1.05vw, 1.05rem);
   line-height: 1.68;
   color: #243442;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, .im-hero-title, .im-hero-title-stacked, .im-pill-heading, .im-btn-submit {
-  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
 
 p, li, label, input, select, textarea, span {
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-img, svg {
+img, svg, section, header, footer, main {
   max-width: 100%;
 }
 
@@ -35,8 +39,8 @@ img, svg {
 .im-hero {
   position: relative !important;
   z-index: 1;
-  width: 100%;
-  height: clamp(270px, 36vw, 460px) !important;
+  width: 100% !important;
+  height: clamp(270px, 37vw, 470px) !important;
   overflow: hidden !important;
   background: #dcebf5;
 }
@@ -50,70 +54,74 @@ img, svg {
   display: block;
 }
 
-/* Team Group Hero (Our Story): shows EVERY person with zero cropping + wave cleanly below */
+/* Team Group Hero (Our Story): fits 100% inside viewport, zero head/edge cutoff */
 .im-hero-team {
   position: relative !important;
   z-index: 1;
-  width: 100%;
+  width: 100% !important;
   overflow: hidden !important;
-  background: linear-gradient(180deg, #cbe4f2 0%, #b7d7ea 75%, #8bbde0 100%);
-  padding-top: clamp(0.75rem, 2vw, 1.5rem);
-  padding-bottom: clamp(58px, 7.5vw, 118px);
+  background: linear-gradient(180deg, #cbe4f2 0%, #b7d7ea 78%, #8bbde0 100%);
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) clamp(0.5rem, 2vw, 1.5rem) clamp(64px, 8.5vw, 130px);
 }
 
 .im-hero-team-img {
   position: relative;
   z-index: 1;
   width: 100% !important;
-  max-width: 1220px;
+  max-width: 1180px !important;
   height: auto !important;
   margin: 0 auto;
   display: block;
   object-fit: contain !important;
 }
 
+/* Hero Waves */
 .im-hero-waves {
   position: absolute !important;
   left: 0 !important;
   bottom: -1px !important;
   width: 100% !important;
-  height: clamp(68px, 9.5vw, 140px) !important;
+  height: clamp(72px, 10vw, 148px) !important;
   pointer-events: none;
   display: block;
   z-index: 2 !important;
 }
 
+/* Hero Titles: lifted cleanly into the dark navy wave band */
 .im-hero-title {
   position: absolute !important;
   right: clamp(1.25rem, 4.5vw, 3.75rem) !important;
-  bottom: clamp(0.75rem, 2vw, 1.75rem) !important;
+  bottom: clamp(1.25rem, 3.2vw, 2.65rem) !important;
   margin: 0 !important;
   z-index: 3 !important;
   color: #ffffff !important;
-  font-size: clamp(1.55rem, 3.4vw, 2.85rem) !important;
+  font-size: clamp(1.5rem, 3.2vw, 2.75rem) !important;
   font-weight: 800 !important;
   line-height: 1.05 !important;
   letter-spacing: 0.04em !important;
+  text-shadow: 0 2px 8px rgba(12, 59, 94, 0.25);
 }
 
 .im-hero-title-stacked {
   position: absolute !important;
   right: clamp(1.25rem, 4.5vw, 3.75rem) !important;
-  bottom: clamp(1rem, 2.6vw, 2.15rem) !important;
+  bottom: clamp(1.35rem, 3.5vw, 2.85rem) !important;
   margin: 0 !important;
   z-index: 3 !important;
   color: #ffffff !important;
-  font-size: clamp(1.35rem, 2.9vw, 2.45rem) !important;
+  font-size: clamp(1.3rem, 2.7vw, 2.35rem) !important;
   font-weight: 800 !important;
   line-height: 1.06 !important;
   text-align: right !important;
   letter-spacing: 0.03em !important;
+  text-shadow: 0 2px 8px rgba(12, 59, 94, 0.25);
 }
 
-/* Wave Section Banners — never clip headings */
+/* Wave Section Banners */
 .im-wave-banner {
   position: relative;
   z-index: 2;
+  width: 100%;
   min-height: clamp(82px, 10vw, 118px) !important;
   height: auto !important;
   padding: clamp(1.15rem, 2.3vw, 1.7rem) clamp(1.25rem, 4vw, 2.5rem) !important;
@@ -126,44 +134,45 @@ img, svg {
 
 .im-wave-banner h2 {
   margin: 0 !important;
-  font-size: clamp(1.45rem, 2.5vw, 2.15rem) !important;
-  font-weight: 600 !important;
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem) !important;
+  font-weight: 700 !important;
   line-height: 1.2 !important;
 }
 
 .im-wave-banner p {
   margin: 0.5rem 0 0 !important;
-  max-width: 760px;
-  font-size: clamp(0.92rem, 1.2vw, 1.04rem) !important;
+  max-width: 740px;
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem) !important;
   line-height: 1.55 !important;
 }
 
-/* Consistent Page Section Padding & Centered Containers */
+/* Page Sections & Containers */
 .im-section-pad {
   position: relative;
   z-index: 2;
-  padding: clamp(2.25rem, 4.5vw, 3.6rem) clamp(1.25rem, 5vw, 3rem) !important;
+  width: 100%;
+  padding: clamp(2.1rem, 4.5vw, 3.5rem) clamp(1.15rem, 5vw, 3rem) !important;
 }
 
 .im-container-md {
   width: 100%;
-  max-width: 880px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
 .im-container-lg {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
 .im-body-copy {
-  font-size: clamp(0.98rem, 1.12vw, 1.06rem);
-  line-height: 1.7;
+  font-size: clamp(0.96rem, 1.08vw, 1.05rem);
+  line-height: 1.72;
   color: #243442;
 }
 
-/* Full Uncropped Showcase Strip (IMG_0256.jpeg) */
+/* Full Uncropped Showcase Strip */
 .im-showcase-wrap {
   width: 100%;
   max-width: 1080px;
@@ -178,26 +187,25 @@ img, svg {
   border-radius: 14px;
 }
 
-/* Proven Process Cards */
+/* Process Cards & Form Grids */
 .im-process-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.1rem, 2.2vw, 1.75rem);
+  gap: clamp(1rem, 2vw, 1.65rem);
 }
 
-/* Inquiry Form Controls */
 .im-form-two-col {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: 1.1rem;
 }
 
 .im-field {
   width: 100%;
   min-height: 48px;
-  padding: 0.85rem 1.05rem;
+  padding: 0.82rem 1rem;
   border: 1.5px solid #374151;
-  border-radius: 6px;
+  border-radius: 8px;
   background: #ffffff;
   font-size: 1rem;
   line-height: 1.4;
@@ -219,7 +227,7 @@ button:focus-visible {
   border-radius: 999px;
   background: var(--steel, #2f6f9f);
   color: #ffffff;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(12, 59, 94, 0.22);
