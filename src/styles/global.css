@@ -496,3 +496,52 @@ header nav a {
   width: 26px;
   background: #0c3b5e;
 }
+
+/* === Clean Carousel Crop, Mobile Polish & Speed Optimization === */
+/* Cleanly hide baked-in wave/title graphics at the bottom of storyboard photos in carousels */
+.im-carousel-slide {
+  min-width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  background: #f4f8fb;
+}
+
+.im-carousel-slide img.im-slide-clean {
+  width: 100% !important;
+  height: 140% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  display: block;
+}
+
+.im-carousel-slide img.im-slide-contain {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background: #f4f8fb;
+  display: block;
+}
+
+/* Mobile & Tablet Responsive Refinement */
+@media (max-width: 768px) {
+  .im-carousel-slide {
+    aspect-ratio: 4 / 3;
+  }
+  .im-carousel-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+  header nav, .im-nav-primary, .nav-primary {
+    gap: 0.4rem !important;
+    font-size: clamp(0.62rem, 2.3vw, 0.82rem) !important;
+  }
+}
+
+/* Rendering Efficiency for Below-the-Fold Sections */
+.im-carousel-wrapper,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 420px;
+}

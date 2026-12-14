@@ -85,16 +85,16 @@ const departments = [
     <div class="im-carousel" role="region" aria-label="Our Team at Work Carousel">
       <div class="im-carousel-track">
         <div class="im-carousel-slide">
-          <img src="/images/IMG_0256.jpeg" alt="Our Team at Work Carousel — showcase overview" loading="lazy" decoding="async" style="object-fit:contain; background:#f4f8fb;" />
+          <img class="im-slide-contain" src="/images/IMG_0256.jpeg" alt="Image Masters showcase" width="1080" height="608" loading="lazy" decoding="async" />
         </div>
         <div class="im-carousel-slide">
-          <img src="/images/IMG_0261.jpeg" alt="Our Team at Work Carousel — branded tote and tumbler" loading="lazy" decoding="async" style="object-position:center 35%;" />
+          <img class="im-slide-clean" src="/images/IMG_0261.jpeg" alt="Branded tote bag, polo, and tumbler" width="1080" height="608" loading="lazy" decoding="async" />
         </div>
         <div class="im-carousel-slide">
-          <img src="/images/IMG_0260.jpeg" alt="Our Team at Work Carousel — client consultation and merch" loading="lazy" decoding="async" style="object-position:center 25%;" />
+          <img class="im-slide-clean" src="/images/IMG_0260.jpeg" alt="Image Masters Brand Consultant meeting" width="1080" height="608" loading="lazy" decoding="async" />
         </div>
         <div class="im-carousel-slide">
-          <img src="/images/IMG_0254.jpeg" alt="Our Team at Work Carousel — branded drinkware in action" loading="lazy" decoding="async" style="object-position:center 22%;" />
+          <img class="im-slide-clean" src="/images/IMG_0254.jpeg" alt="Custom branded drinkware" width="1080" height="608" loading="lazy" decoding="async" />
         </div>
       </div>
       <button type="button" class="im-carousel-btn im-carousel-prev" aria-label="Previous slide">❮</button>
@@ -131,6 +131,12 @@ const departments = [
       wrap.querySelector('.im-carousel-prev').addEventListener('click', () => goTo(idx - 1));
       wrap.querySelector('.im-carousel-next').addEventListener('click', () => goTo(idx + 1));
 
+      let startX = 0;
+      wrap.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      wrap.addEventListener('touchend', (e) => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) goTo(diff > 0 ? idx + 1 : idx - 1);
+      }, { passive: true });
       let timer = setInterval(() => goTo(idx + 1), 4200);
       wrap.addEventListener('mouseenter', () => clearInterval(timer));
       wrap.addEventListener('mouseleave', () => { timer = setInterval(() => goTo(idx + 1), 4200); });
