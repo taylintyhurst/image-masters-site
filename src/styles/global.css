@@ -308,3 +308,191 @@ button:focus-visible {
   font-size: clamp(1.15rem, 2.35vw, 2.15rem) !important;
   line-height: 1.06 !important;
 }
+
+/* === Supervisor Feedback Updates === */
+/* Keep all-caps primary nav on ONE line, secondary nav directly below */
+header nav, .im-nav-primary, .nav-primary {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  align-items: center;
+  gap: clamp(0.45rem, 1.2vw, 1rem) !important;
+  font-size: clamp(0.68rem, 1.05vw, 0.9rem) !important;
+}
+
+header nav a {
+  white-space: nowrap !important;
+}
+
+/* Lift hero titles higher into the center of the dark navy wave */
+.im-hero-title {
+  bottom: clamp(1.6rem, 3.8vw, 3.1rem) !important;
+}
+
+.im-hero-team .im-hero-title {
+  bottom: clamp(1.5rem, 3.4vw, 2.85rem) !important;
+}
+
+/* Curved Wave Banners (fixes straight flat lines above carousels & sections) */
+.im-wave-banner {
+  position: relative !important;
+  overflow: visible !important;
+  padding: clamp(2.1rem, 3.8vw, 2.9rem) clamp(1.25rem, 4vw, 2.5rem) !important;
+}
+
+.im-banner-wave-top {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  display: block;
+  pointer-events: none;
+}
+
+.im-banner-wave-bottom {
+  position: absolute;
+  bottom: -22px;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  display: block;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Proven Process Arrows: Right on desktop, Down on mobile */
+.im-process-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: clamp(1.35rem, 2.2vw, 1.7rem);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.im-process-arrow {
+  position: absolute;
+  right: -1.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #0c3b5e;
+  font-size: 1.45rem;
+  font-weight: 900;
+  z-index: 4;
+  line-height: 1;
+}
+
+.im-process-arrow-mobile-only {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .im-process-row {
+    grid-template-columns: 1fr !important;
+    gap: 2.25rem !important;
+  }
+  .im-process-arrow,
+  .im-process-arrow-mobile-only {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute !important;
+    right: auto !important;
+    left: 50% !important;
+    top: auto !important;
+    bottom: -1.75rem !important;
+    transform: translateX(-50%) rotate(90deg) !important;
+    color: #0c3b5e;
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+}
+
+/* Smooth Interactive Photo Carousel (Shop Madden style smooth glide) */
+.im-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(12, 59, 94, 0.12);
+  background: #f4f8fb;
+}
+
+.im-carousel-track {
+  display: flex;
+  transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.im-carousel-slide {
+  min-width: 100%;
+  aspect-ratio: 16 / 7;
+  position: relative;
+  overflow: hidden;
+  background: #e9f2f8;
+}
+
+@media (max-width: 640px) {
+  .im-carousel-slide {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.im-carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.im-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(12, 59, 94, 0.78);
+  color: #ffffff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.im-carousel-btn:hover {
+  background: rgba(12, 59, 94, 0.96);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.im-carousel-prev { left: 14px; }
+.im-carousel-next { right: 14px; }
+
+.im-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.9rem 0 0.25rem;
+}
+
+.im-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.im-carousel-dot.active {
+  width: 26px;
+  background: #0c3b5e;
+}

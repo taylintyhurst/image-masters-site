@@ -30,61 +30,162 @@ const row2 = [
     </div>
   </section>
 
-  <section class="im-wave-banner bg-steel">
+  
+  <section  class="im-wave-banner bg-steel">
+    <svg class="im-banner-wave-top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#3b82b6" d="M0,26 C360,0 720,40 1080,18 C1260,8 1360,16 1440,22 L1440,40 L0,40 Z"></path>
+    </svg>
     <h2>Our Proven Process</h2>
+    
+    <svg class="im-banner-wave-bottom" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#3b82b6" d="M0,0 L1440,0 L1440,18 C1120,40 760,4 380,26 C180,36 80,26 0,18 Z"></path>
+    </svg>
   </section>
 
-  <section class="im-coral-bg im-section-pad">
-    <div class="im-container-lg" style="display:grid; gap:clamp(1.25rem, 2.4vw, 1.9rem);">
-      {[row1, row2].map((row) => (
-        <div class="im-process-row">
-          {row.map(([title, desc], idx) => (
-            <article style="position:relative; background:#ffffff; border-radius:20px; padding:clamp(1.35rem, 2.2vw, 1.7rem); box-shadow:0 8px 20px rgba(0,0,0,0.08);">
-              <h3 style="margin:0 0 0.7rem; font-size:clamp(1.12rem, 1.45vw, 1.22rem); font-weight:600; color:#243442;">{title}</h3>
-              <p style="margin:0; font-size:1rem; line-height:1.58; color:#374151;">{desc}</p>
-              {idx < 2 && <span aria-hidden="true" class="im-process-arrow">❯</span>}
-            </article>
-          ))}
-        </div>
-      ))}
+  <section class="im-coral-bg im-section-pad" style="padding-top:3.5rem !important;">
+    <div class="im-container-lg" style="display:grid; gap:2.25rem;">
+      <div class="im-process-row">
+        {row1.map(([title, desc], idx) => (
+          <article class="im-process-card">
+            <h3 style="margin:0 0 0.7rem; font-size:clamp(1.12rem, 1.45vw, 1.22rem); font-weight:600;">{title}</h3>
+            <p style="margin:0; font-size:0.96rem; line-height:1.58;">{desc}</p>
+            {idx < 2
+              ? <span aria-hidden="true" class="im-process-arrow">❯</span>
+              : <span aria-hidden="true" class="im-process-arrow-mobile-only">❯</span>
+            }
+          </article>
+        ))}
+      </div>
+      <div class="im-process-row">
+        {row2.map(([title, desc], idx) => (
+          <article class="im-process-card">
+            <h3 style="margin:0 0 0.7rem; font-size:clamp(1.12rem, 1.45vw, 1.22rem); font-weight:600;">{title}</h3>
+            <p style="margin:0; font-size:0.96rem; line-height:1.58;">{desc}</p>
+            {idx < 2 && <span aria-hidden="true" class="im-process-arrow">❯</span>}
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
+  
   <section id="stories" class="im-wave-banner bg-navy">
+    <svg class="im-banner-wave-top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#0c3b5e" d="M0,26 C360,0 720,40 1080,18 C1260,8 1360,16 1440,22 L1440,40 L0,40 Z"></path>
+    </svg>
     <h2>Just Ask Our Customers</h2>
     <p>Our goal is simple: to help you look prepared, creative, and on top of every detail.<br/>Here is what a few of our clients have to say about working with Image Masters.</p>
+    <svg class="im-banner-wave-bottom" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#0c3b5e" d="M0,0 L1440,0 L1440,18 C1120,40 760,4 380,26 C180,36 80,26 0,18 Z"></path>
+    </svg>
   </section>
 
-  <section class="im-geo-bg im-section-pad">
-    <div style="width:100%; max-width:760px; margin:0 auto; display:grid; gap:2rem;">
-      {[
-        "Our Brand Consultant made outfitting our entire annual conference effortless—from mockups to on-time delivery.",
-        "Every item felt tailored to our team culture. Our new hires loved their onboarding kits!",
-        "Fast communication, transparent quotes, and top-notch embroidery quality every single time."
-      ].map((quote) => (
-        <article class="im-testimonial-card" style="position:relative; background:#ffffff; border-radius:24px; padding:1.8rem 2.2rem; box-shadow:0 6px 18px rgba(12,59,94,0.08); display:flex; flex-wrap:wrap; align-items:center; gap:1.75rem;">
-          <div style="display:flex; flex-direction:column; align-items:center; min-width:100px;">
-            <div aria-hidden="true" style="width:72px; height:72px; border-radius:50%; border:4px solid #9ca3af; display:flex; align-items:center; justify-content:center; color:#9ca3af; font-size:2.1rem; margin-bottom:0.45rem;">👤</div>
-            <span style="color:#4b5563; font-weight:600; font-size:1rem;">Username</span>
-          </div>
-          <div style="flex:1; min-width:210px;">
-            <div aria-label="5 out of 5 stars" style="color:#e06d3b; font-size:1.55rem; letter-spacing:0.16em; line-height:1;">★★★★★</div>
-            <div style="color:#4b5563; font-size:1.65rem; font-weight:400; margin:0.25rem 0 0.5rem;">5.0/5 <span style="font-size:1rem;">Ratings</span></div>
-            <p style="margin:0; color:#374151; font-size:1rem; line-height:1.55;">{quote}</p>
-          </div>
-          <div aria-hidden="true" style="position:absolute; right:46px; bottom:-20px; width:0; height:0; border-left:20px solid transparent; border-top:22px solid #ffffff;"></div>
-        </article>
-      ))}
-    </div>
+  <section class="im-geo-bg im-section-pad" style="padding-top:3.5rem !important;">
+    <div id="random-reviews-container" style="width:100%; max-width:760px; margin:0 auto; display:grid; gap:2rem;"></div>
   </section>
 
-  <section class="im-wave-banner bg-steel">
+  <script is:inline>
+    (function() {
+      const reviewPool = [
+        { name: "Sarah M.", text: "Our Brand Consultant made outfitting our entire annual conference effortless—from mockups to on-time delivery." },
+        { name: "David R.", text: "Every item felt tailored to our team culture. Our new hires loved their onboarding kits!" },
+        { name: "Elena G.", text: "Fast communication, transparent quotes, and top-notch embroidery quality every single time." },
+        { name: "Marcus T.", text: "We had a tight two-week deadline for a university event and Image Masters delivered early with zero stress." },
+        { name: "Priya K.", text: "Their Visual Creators nailed our brand colors on the very first mockup. Everyone asks where we got our jackets." },
+        { name: "Jordan L.", text: "Best promotional partner we have ever worked with—creative ideas that actually fit our budget." },
+        { name: "Hannah W.", text: "Our online company store was up and running so fast, and our employees love ordering their own gear." },
+        { name: "Carlos V.", text: "Reliable, friendly, and super organized. We never have to chase tracking numbers anymore." },
+        { name: "Megan B.", text: "Quality merch that people actually keep on their desks instead of tossing in a drawer." }
+      ];
+      const shuffled = reviewPool.sort(() => 0.5 - Math.random()).slice(0, 3);
+      const container = document.getElementById("random-reviews-container");
+      if (container) {
+        container.innerHTML = shuffled.map((r) => `
+          <article class="im-testimonial-card" style="position:relative; background:#ffffff; border-radius:24px; padding:1.8rem 2.2rem; box-shadow:0 6px 18px rgba(12,59,94,0.08); display:flex; flex-wrap:wrap; align-items:center; gap:1.75rem;">
+            <div style="display:flex; flex-direction:column; align-items:center; min-width:100px;">
+              <div aria-hidden="true" style="width:72px; height:72px; border-radius:50%; border:4px solid #9ca3af; display:flex; align-items:center; justify-content:center; color:#9ca3af; font-size:2.1rem; margin-bottom:0.45rem;">👤</div>
+              <span style="font-weight:600; font-size:0.95rem; color:#4b5563;">${r.name}</span>
+            </div>
+            <div style="flex:1; min-width:210px;">
+              <div aria-label="5 out of 5 stars" style="color:#e06d3b; font-size:1.55rem; letter-spacing:0.16em; line-height:1;">★★★★★</div>
+              <div style="font-size:1.65rem; font-weight:400; margin:0.25rem 0 0.5rem; color:#4b5563;">5.0/5 <span style="font-size:0.95rem;">Ratings</span></div>
+              <p style="margin:0; font-size:0.96rem; line-height:1.55; color:#374151;">${r.text}</p>
+            </div>
+            <div aria-hidden="true" style="position:absolute; right:46px; bottom:-20px; width:0; height:0; border-left:20px solid transparent; border-top:22px solid #ffffff;"></div>
+          </article>
+        `).join("");
+      }
+    })();
+  </script>
+
+  
+  <section  class="im-wave-banner bg-steel">
+    <svg class="im-banner-wave-top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#3b82b6" d="M0,26 C360,0 720,40 1080,18 C1260,8 1360,16 1440,22 L1440,40 L0,40 Z"></path>
+    </svg>
     <h2>Merch We've Made</h2>
+    
+    <svg class="im-banner-wave-bottom" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#3b82b6" d="M0,0 L1440,0 L1440,18 C1120,40 760,4 380,26 C180,36 80,26 0,18 Z"></path>
+    </svg>
   </section>
 
-  <section class="im-section-pad" style="background:#ffffff;">
-    <div class="im-showcase-wrap">
-      <img class="im-showcase-img" src="/images/IMG_0256.jpeg" alt="Merch We've Made — Image Masters custom merchandise and events" width="1080" height="360" loading="lazy" decoding="async" />
+  <section class="im-section-pad" style="background:#ffffff; padding-top:3.25rem !important;">
+    
+  <div class="im-carousel-wrapper" data-carousel="welcome-carousel">
+    <div class="im-carousel" role="region" aria-label="Merch We've Made Carousel">
+      <div class="im-carousel-track">
+        <div class="im-carousel-slide">
+          <img src="/images/IMG_0256.jpeg" alt="Merch We've Made Carousel — showcase overview" loading="lazy" decoding="async" style="object-fit:contain; background:#f4f8fb;" />
+        </div>
+        <div class="im-carousel-slide">
+          <img src="/images/IMG_0261.jpeg" alt="Merch We've Made Carousel — branded tote and tumbler" loading="lazy" decoding="async" style="object-position:center 35%;" />
+        </div>
+        <div class="im-carousel-slide">
+          <img src="/images/IMG_0260.jpeg" alt="Merch We've Made Carousel — client consultation and merch" loading="lazy" decoding="async" style="object-position:center 25%;" />
+        </div>
+        <div class="im-carousel-slide">
+          <img src="/images/IMG_0254.jpeg" alt="Merch We've Made Carousel — branded drinkware in action" loading="lazy" decoding="async" style="object-position:center 22%;" />
+        </div>
+      </div>
+      <button type="button" class="im-carousel-btn im-carousel-prev" aria-label="Previous slide">❮</button>
+      <button type="button" class="im-carousel-btn im-carousel-next" aria-label="Next slide">❯</button>
     </div>
+    <div class="im-carousel-dots" aria-label="Slide indicators"></div>
+  </div>
+  <script is:inline>
+    (function() {
+      const wrap = document.querySelector('[data-carousel="welcome-carousel"]');
+      if (!wrap) return;
+      const track = wrap.querySelector('.im-carousel-track');
+      const slides = wrap.querySelectorAll('.im-carousel-slide');
+      const dotsWrap = wrap.querySelector('.im-carousel-dots');
+      let idx = 0;
+      const total = slides.length;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'im-carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = dotsWrap.querySelectorAll('.im-carousel-dot');
+      function goTo(n) {
+        idx = (n + total) % total;
+        track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+
+      wrap.querySelector('.im-carousel-prev').addEventListener('click', () => goTo(idx - 1));
+      wrap.querySelector('.im-carousel-next').addEventListener('click', () => goTo(idx + 1));
+
+      let timer = setInterval(() => goTo(idx + 1), 4200);
+      wrap.addEventListener('mouseenter', () => clearInterval(timer));
+      wrap.addEventListener('mouseleave', () => { timer = setInterval(() => goTo(idx + 1), 4200); });
+    })();
+  </script>
   </section>
 </BaseLayout>

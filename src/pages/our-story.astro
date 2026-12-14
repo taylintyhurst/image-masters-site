@@ -40,13 +40,74 @@ const heroSrc = "/images/IMG_0257.jpeg";
     </div>
   </section>
 
-  <section class="im-wave-banner bg-steel">
+  
+  <section  class="im-wave-banner bg-steel">
+    <svg class="im-banner-wave-top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#3b82b6" d="M0,26 C360,0 720,40 1080,18 C1260,8 1360,16 1440,22 L1440,40 L0,40 Z"></path>
+    </svg>
     <h2>Our Team at Play</h2>
+    
+    <svg class="im-banner-wave-bottom" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#3b82b6" d="M0,0 L1440,0 L1440,18 C1120,40 760,4 380,26 C180,36 80,26 0,18 Z"></path>
+    </svg>
   </section>
 
-  <section class="im-section-pad" style="background:#ffffff;">
-    <div class="im-showcase-wrap">
-      <img class="im-showcase-img" src="/images/IMG_0256.jpeg" alt="Our Team at Play — Image Masters team and event activations" width="1080" height="360" loading="lazy" decoding="async" />
+  <section class="im-section-pad" style="background:#ffffff; padding-top:3.25rem !important;">
+    
+  <div class="im-carousel-wrapper" data-carousel="story-carousel">
+    <div class="im-carousel" role="region" aria-label="Our Team at Play Carousel">
+      <div class="im-carousel-track">
+        <div class="im-carousel-slide">
+          <img src="/images/IMG_0256.jpeg" alt="Our Team at Play Carousel — showcase overview" loading="lazy" decoding="async" style="object-fit:contain; background:#f4f8fb;" />
+        </div>
+        <div class="im-carousel-slide">
+          <img src="/images/IMG_0261.jpeg" alt="Our Team at Play Carousel — branded tote and tumbler" loading="lazy" decoding="async" style="object-position:center 35%;" />
+        </div>
+        <div class="im-carousel-slide">
+          <img src="/images/IMG_0260.jpeg" alt="Our Team at Play Carousel — client consultation and merch" loading="lazy" decoding="async" style="object-position:center 25%;" />
+        </div>
+        <div class="im-carousel-slide">
+          <img src="/images/IMG_0254.jpeg" alt="Our Team at Play Carousel — branded drinkware in action" loading="lazy" decoding="async" style="object-position:center 22%;" />
+        </div>
+      </div>
+      <button type="button" class="im-carousel-btn im-carousel-prev" aria-label="Previous slide">❮</button>
+      <button type="button" class="im-carousel-btn im-carousel-next" aria-label="Next slide">❯</button>
     </div>
+    <div class="im-carousel-dots" aria-label="Slide indicators"></div>
+  </div>
+  <script is:inline>
+    (function() {
+      const wrap = document.querySelector('[data-carousel="story-carousel"]');
+      if (!wrap) return;
+      const track = wrap.querySelector('.im-carousel-track');
+      const slides = wrap.querySelectorAll('.im-carousel-slide');
+      const dotsWrap = wrap.querySelector('.im-carousel-dots');
+      let idx = 0;
+      const total = slides.length;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'im-carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = dotsWrap.querySelectorAll('.im-carousel-dot');
+      function goTo(n) {
+        idx = (n + total) % total;
+        track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+
+      wrap.querySelector('.im-carousel-prev').addEventListener('click', () => goTo(idx - 1));
+      wrap.querySelector('.im-carousel-next').addEventListener('click', () => goTo(idx + 1));
+
+      let timer = setInterval(() => goTo(idx + 1), 4200);
+      wrap.addEventListener('mouseenter', () => clearInterval(timer));
+      wrap.addEventListener('mouseleave', () => { timer = setInterval(() => goTo(idx + 1), 4200); });
+    })();
+  </script>
   </section>
 </BaseLayout>
