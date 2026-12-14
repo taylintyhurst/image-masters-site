@@ -554,3 +554,55 @@ header a img[src="/images/logo.png"] {
   object-fit: contain !important;
   display: block !important;
 }
+
+/* === Final Logo Trim Sizing & Banner Proportions === */
+/* Clean, balanced header bar & trimmed official logo */
+header {
+  padding-top: clamp(0.65rem, 1.4vw, 1rem) !important;
+  padding-bottom: clamp(0.65rem, 1.4vw, 1rem) !important;
+}
+
+header img[src="/images/logo.png"] {
+  height: clamp(36px, 4.4vw, 52px) !important;
+  width: auto !important;
+  max-width: min(240px, 56vw) !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Balanced hero banner proportions across phone, iPad, and desktop */
+.im-hero {
+  height: clamp(240px, 34vw, 440px) !important;
+}
+
+.im-hero-waves {
+  height: clamp(66px, 9.2vw, 138px) !important;
+}
+
+.im-hero-title {
+  right: clamp(1.1rem, 4vw, 3.5rem) !important;
+  bottom: clamp(1.35rem, 3.2vw, 2.75rem) !important;
+  font-size: clamp(1.35rem, 3vw, 2.6rem) !important;
+}
+
+/* Let's Make Merch stacked banner fit */
+.im-hero-waves-stacked {
+  height: clamp(88px, 12vw, 158px) !important;
+}
+
+.im-hero-title-stacked {
+  right: clamp(1.1rem, 4vw, 3.5rem) !important;
+  bottom: clamp(1.35rem, 2.8vw, 2.45rem) !important;
+  font-size: clamp(1.08rem, 2.25vw, 2.1rem) !important;
+  line-height: 1.05 !important;
+}
+
+/* Mobile banner polish */
+@media (max-width: 640px) {
+  .im-hero {
+    height: clamp(220px, 52vw, 290px) !important;
+  }
+  .im-wave-banner {
+    padding: 1.65rem 1.15rem !important;
+  }
+}
